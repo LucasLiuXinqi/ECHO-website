@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ECHO: Embodiment-Aligned Hardware for Accessible Dexterous Skill Acquisition</title>
+<meta name="description" content="ECHO is an open-source three-finger robot hand and a matching glove with the same joints and the same wrist cameras.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lucasliuxinqi.github.io/ECHO-website/">
+<link rel="canonical" href="https://lucasliuxinqi.github.io/ECHO-website/">
+<meta property="og:title" content="ECHO: Embodiment-Aligned Hardware for Accessible Dexterous Skill Acquisition">
+<meta property="og:description" content="Wear its hand. Teach the robot. Open hardware, firmware and software for a robot hand and its matching glove.">
+<meta property="og:image" content="https://lucasliuxinqi.github.io/ECHO-website/media/og_card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A5FA8'/%3E%3Cg fill='%23fff' transform='translate(16 16) scale(0.92) translate(-12.6 -16.25)'%3E%3Crect x='9' y='5.5' width='8' height='13' rx='2.5'/%3E%3Crect x='18.5' y='7' width='5' height='11.5' rx='2.2'/%3E%3Crect x='9' y='16.5' width='14.5' height='10.5' rx='3'/%3E%3Crect x='3.6' y='14' width='5' height='11' rx='2.3' transform='rotate(-28 6.1 19.5)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="banner" aria-label="Top bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="ECHO, back to top">ECHO</a>
+    <nav aria-label="Sections"><a href="#how">Design</a><a href="#teleop">Teleop</a><a href="#replay">Replay</a><a href="#hardware">Hardware</a><a href="#tracking">Tracking</a><a href="#build">Build</a><a href="#bibtex">BibTeX</a></nav>
+  </div>
+</header>
+
+<aside class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <ol>
+    <li><a href="#how">Design</a></li>
+    <li><a href="#teleop">Teleoperation</a></li>
+    <li><a href="#replay">Replay on the robot</a></li>
+    <li><a href="#hardware">Hardware</a></li>
+    <li><a href="#tracking">Wrist tracking</a></li>
+    <li><a href="#build">Build it</a></li>
+    <li><a href="#bibtex">BibTeX</a></li>
+  </ol>
+</aside>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="masthead">
+      <h1><span class="h1-l"><span class="name">ECHO</span>: Embodiment-Aligned Hardware</span> <span class="h1-l">for Accessible Dexterous Skill Acquisition</span></h1>
+      <p class="tagline">Wear its hand. Teach the robot.</p>
+      <p class="authors">
+        <span><a href="https://lucasliuxinqi.github.io/">Xinqi (Lucas) Liu</a><sup>1</sup></span><span><a href="https://openreview.net/profile?id=~Shenji_Wan1">Shenji Wan</a><sup>1</sup></span>
+      </p>
+      <p class="affils"><span><sup>1</sup>New York University</span></p>
+      <nav class="links" aria-label="Project links">
+        <a class="btn" href="#film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Video</a>
+        <a class="btn" href="specs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></svg>Specs</a>
+        <a class="btn" href="https://github.com/LucasLiuXinqi/ECHO-code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
+        <a class="btn" href="https://github.com/LucasLiuXinqi/ECHO-code/tree/main/hardware/cad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/></svg>CAD</a>
+        <a class="btn" href="https://github.com/LucasLiuXinqi/ECHO-code/tree/main/hardware/bom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>BOM (draft)</a>
+        <a class="btn" href="assembly.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Assembly</a>
+      </nav>
+    </div>
+
+    <figure class="slot wide">
+      <div class="slot-box" style="aspect-ratio:2100/897">
+        <img src="media/overview.png?v=1c609866" alt="Left, the ECHO glove worn on a hand; right, the ECHO robot hand on a robot arm, shown at the same scale with their wrist cameras circled. In the centre, the glove's and the robot's wrist-camera views of the same grasp of a red ball, side by side, and the shared motor space: wrist pose and five joint values.">
+      </div>
+    </figure>
+    <p class="line lede">ECHO is a robot hand and a wearable glove built as twins: the same five joints, the same two wrist cameras, matched views. Wear the glove to drive the robot in real time. Or record a task with no robot in the room, and the robot replays it with no hand retargeting. The glove tracks its own wrist, so no outside cameras are needed.</p>
+
+    <ul class="facts" aria-label="Key facts">
+      <li>Replays on the robot <b>without hand retargeting</b></li>
+      <li>Wrist path <b>1.3</b>&nbsp;mm (median) from the arm's after alignment, no outside cameras</li>
+      <li>Drives arm and hand <b>in real time</b></li>
+      <li>Parts: <b>$350</b> hand, <b>$80</b> glove (without the SLAM module)</li>
+    </ul>
+
+    <figure class="slot wide" id="film" style="margin-top:40px">
+      <div class="slot-box">
+        <video src="media/film.mp4?v=8c5a2e0d" poster="media/film.jpg?v=b0cb10f8" muted loop playsinline controls preload="none" data-autoplay aria-label="ECHO project film: the glove and the robot hand aligned, the hand following the glove, teleoperated grasps, one demonstration recorded with the glove, its replay on the robot, both devices taken apart into the same modules, and the replay and tracking results"></video>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="sec alt" id="how">
+  <div class="wrap">
+    <h2>Two hands, <span class="kw-hand">one design</span>.</h2>
+    <p class="line">The glove and the robot hand are designed together. The joint layout and link lengths are set in the glove, to fit the human hand; the robot hand keeps the same joint axes, link geometry, fingertip shapes and wrist-camera placement, and adds the servos. The glove also tracks its own wrist with an onboard stereo pair and IMU, and that path becomes the arm's.</p>
+
+    <div class="pair">
+      <div class="card glove">
+        <h3>Glove</h3>
+        <figure class="slot">
+          <div class="slot-box sq">
+            <img src="media/glove.jpg?v=4a184a27" alt="The ECHO glove worn on a hand, in the same pose as the robot hand" loading="lazy">
+          </div>
+        </figure>
+        <ul class="points">
+          <li>Thumb, index, and one wide finger that couples the middle, ring and little fingers</li>
+          <li>Magnetic encoder at each of the five joints</li>
+          <li>Two wrist-mounted fisheye cameras, positioned as on the hand</li>
+          <li>Stereo pair and IMU for wrist-pose estimation</li>
+        </ul>
+      </div>
+      <div class="card hand">
+        <h3>Hand</h3>
+        <figure class="slot">
+          <div class="slot-box sq">
+            <img src="media/hand.jpg?v=517e40e9" alt="The ECHO robot hand on a robot arm, in the same pose as the glove" loading="lazy">
+          </div>
+        </figure>
+        <ul class="points">
+          <li>Identical three-finger layout and fingertip geometry</li>
+          <li>Serial-bus servo at each of the five joints</li>
+          <li>Two wrist-mounted fisheye cameras, positioned as on the glove</li>
+          <li>Wrist pose from the arm's forward kinematics</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Three levels of alignment</h3>
+        <ul class="align row">
+          <li><span class="align-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><circle cx="5.5" cy="18" r="2.4"/><circle cx="18.5" cy="18" r="2.4"/><path d="M10.9 7.1 6.6 15.9M13.1 7.1l4.3 8.8"/></svg></span>
+            <div><h4>Kinematic</h4><p>Same joints and links: angles map to servos.</p></div></li>
+          <li><span class="align-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="6" height="12" rx="3"/><rect x="13.5" y="5" width="6" height="10.5" rx="3"/><rect x="4.5" y="14" width="15" height="6.5" rx="2"/></svg></span>
+            <div><h4>Geometric</h4><p>Same finger links and fingertip shapes.</p></div></li>
+          <li><span class="align-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5h3.2l1.6-2.5h6.4l1.6 2.5H20v10H4z"/><circle cx="12" cy="13.3" r="3.2"/></svg></span>
+            <div><h4>Visual</h4><p>Same wrist-camera places, so the same views.</p></div></li>
+        </ul>
+    </div>
+
+    <div class="sub">
+      <h3>From recording to robot execution</h3>
+      <ol class="steps">
+        <li class="glove"><b>Record</b> The glove logs five joint angles at 100&nbsp;Hz, the stereo and IMU streams, and both fisheye views at 24&nbsp;fps. <span class="where">No robot is required at this stage.</span></li>
+        <li class="glove"><b>Track the wrist</b> Stereo-inertial SLAM estimates the wrist trajectory from the stereo and IMU streams.</li>
+        <li><b>Build episodes</b> Each marked demonstration is converted into an episode comprising wrist poses, joint targets and the two wrist views, and is validated for gaps, discontinuities and speed.</li>
+        <li><b>Replay</b> The wrist trajectory is sent to the arm and the joint targets to the hand, in open loop, at the recorded speed.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="teleop">
+  <div class="wrap">
+    <h2>Your <span class="kw-glove">wrist</span> steers the arm. Your <span class="kw-glove">fingers</span> drive the <span class="kw-hand">hand</span>.</h2>
+    <p class="line">Wear the glove and the robot moves with you, in real time: the tracked wrist pose drives a 7-axis arm and the joint readings drive the fingers. No other controller.</p>
+    <figure class="slot wide">
+      <div class="slot-box">
+        <video src="media/v1_hand_teleop.mp4?v=4c98b18e" poster="media/v1_hand_teleop.jpg?v=d5220b12" muted loop playsinline controls preload="none" data-autoplay aria-label="A person wearing the ECHO glove stands beside the robot; the arm and hand follow the glove to pick up a bottle, a mug and a ball, then hold a tag card in a pinch"></video>
+      </div>
+      <figcaption><span class="modeline">Teleoperated &middot; real time &middot; 1&times;</span></figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="sec alt" id="replay">
+  <div class="wrap">
+    <h2><span class="kw-glove">No robot</span> in the room. Then the <span class="kw-hand">robot</span> does it.</h2>
+    <p class="line">Record a task with the glove alone. Its joint readings become the hand's servo targets and its wrist path becomes the arm's path, with no hand retargeting. Two demonstrations, replayed at the recorded speed.</p>
+    <figure class="slot wide">
+      <div class="slot-box" style="aspect-ratio:16/7">
+        <video src="media/v3_glove_replay.mp4?v=5e5bee9e" poster="media/v3_glove_replay.jpg?v=e931c386" muted loop playsinline controls preload="none" data-autoplay aria-label="Left, a person in the glove puts a ball in a bowl, then stacks one paper cup in another. Right, the robot arm and hand repeat each recorded motion."></video>
+      </div>
+      <figcaption><span class="modeline">Open-loop replay &middot; 1&times;</span><br>The robot does not perceive the objects; they were placed at their demonstrated positions.</figcaption>
+    </figure>
+    <div class="sub" id="results">
+      <h3>Replay, measured</h3>
+    <ul class="tiles">
+      <li class="tile">
+        <span class="v">0.3<small>% of joint travel</small></span>
+        <span class="k">Median finger joint error in replay</span>
+        <span class="how">Median difference between each robot finger joint and the glove's recorded angle at the same moment, for the index and the wide finger's four joints together (95th percentile 2.4&nbsp;%; no single joint's median above 0.75&nbsp;%). Measured on the two replays shown. The thumb, currently fitted with a temporary stand-in servo, is not included.</span>
+      </li>
+      <li class="tile">
+        <span class="v">~3.5<small>min</small></span>
+        <span class="k">Processing time, raw recording to replay-ready episode</span>
+        <span class="how">Processing per demonstration, unattended on one workstation: about 16&nbsp;min for a 3-minute session of 4&ndash;5 demonstrations (video decoding, wrist tracking, episode building). Measured over two sessions.</span>
+      </li>
+      <li class="tile">
+        <span class="v">2&ndash;4<small>mm</small></span>
+        <span class="k">Median arm position error in replay</span>
+        <span class="how">Distance between the arm and the commanded wrist path, after removing a constant 0.17&ndash;0.20&nbsp;s delay; 95th percentiles of 22 and 42&nbsp;mm. Computed over the two replays shown on this page.</span>
+      </li>
+    </ul>
+    </div>
+    <div class="sub">
+      <h3>From demonstrations to policies</h3>
+      <p class="line">Glove recordings also train robot policies. A diffusion policy trained only on glove demonstrations, with no robot data, grasps and lifts a ball on the robot, starting from a pose near the ball. The video above shows replay, not this policy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="hardware">
+  <div class="wrap">
+    <h2>Designed to be built.</h2>
+    <div class="sub">
+      <figure class="slot wide">
+        <div class="slot-box" style="aspect-ratio:2/1">
+          <video src="media/explode.mp4?v=c2534ac2" poster="media/explode.jpg?v=4976d771" muted loop playsinline controls preload="none" data-autoplay aria-label="CAD animation: the glove above and the robot hand below come apart into the same modules, palm and thumb, finger links and fingertips, and close again"></video>
+        </div>
+      </figure>
+
+      <figure class="slot wide" style="margin-top:32px">
+        <div class="slot-box" style="aspect-ratio:2400/1228">
+          <img src="media/workspace.jpg?v=13278b10" alt="Nine side and back views of the ECHO hand. Top row: the proximal joint's 78 degree range, the distal joint's 105 degree range, the thumb's 42 degree opposition range, and the hand's size, 182 by 119 by 112 millimetres. Bottom row: the largest opening between the thumb and the index (112 mm) and the wide finger (116 mm), a parallel grasp from 0 to 84 mm, and a pinch that closes fully." loading="lazy">
+        </div>
+      </figure>
+    </div>
+
+    <div class="sub">
+      <h3>Object grasping</h3>
+      <p class="line"><span class="hover-hint">Hover over a clip to play it.</span><span class="touch-hint">Tap a clip to play it.</span></p>
+      <div class="clips">
+        <figure class="slot clip" tabindex="0"><div class="slot-box"><video src="media/pick_tennis_ball.mp4?v=caa38c43" poster="media/pick_tennis_ball.jpg?v=71824533" muted loop playsinline preload="none" data-hover aria-label="The teleoperated robot hand picks up a tennis ball"></video></div><figcaption>Tennis ball</figcaption></figure>
+        <figure class="slot clip" tabindex="0"><div class="slot-box"><video src="media/pick_hammer.mp4?v=b63c173d" poster="media/pick_hammer.jpg?v=5aa81615" muted loop playsinline preload="none" data-hover aria-label="The teleoperated robot hand picks up a hammer by its handle"></video></div><figcaption>Hammer</figcaption></figure>
+        <figure class="slot clip" tabindex="0"><div class="slot-box"><video src="media/pick_bottle.mp4?v=dcab9e51" poster="media/pick_bottle.jpg?v=d3d1061c" muted loop playsinline preload="none" data-hover aria-label="The teleoperated robot hand picks up a bottle"></video></div><figcaption>Bottle</figcaption></figure>
+        <figure class="slot clip" tabindex="0"><div class="slot-box"><video src="media/pick_mug.mp4?v=33e12aca" poster="media/pick_mug.jpg?v=dd707d24" muted loop playsinline preload="none" data-hover aria-label="The teleoperated robot hand picks up a mug, lifts it and sets it down"></video></div><figcaption>Mug</figcaption></figure>
+        <figure class="slot clip" tabindex="0"><div class="slot-box"><video src="media/pick_mug_flip.mp4?v=8c5a38d5" poster="media/pick_mug_flip.jpg?v=29a0b26e" muted loop playsinline preload="none" data-hover aria-label="The teleoperated robot hand picks up a mug lying on its side and sets it down upside down"></video></div><figcaption>Mug, turned over</figcaption></figure>
+        <figure class="slot clip" tabindex="0"><div class="slot-box"><video src="media/pick_pan_pinch.mp4?v=a7a142c7" poster="media/pick_pan_pinch.jpg?v=1166ae1c" muted loop playsinline preload="none" data-hover aria-label="The teleoperated robot hand picks up a pan by pinching its handle"></video></div><figcaption>Pan, handle pinched</figcaption></figure>
+        <figure class="slot clip" tabindex="0"><div class="slot-box"><video src="media/pick_pan_grasp.mp4?v=acb72c05" poster="media/pick_pan_grasp.jpg?v=ecd327c3" muted loop playsinline preload="none" data-hover aria-label="The teleoperated robot hand picks up a pan by grasping its handle"></video></div><figcaption>Pan, handle grasped</figcaption></figure>
+        <figure class="slot clip" tabindex="0"><div class="slot-box"><video src="media/pick_pill_bottle.mp4?v=3e598ead" poster="media/pick_pill_bottle.jpg?v=d0b9db24" muted loop playsinline preload="none" data-hover aria-label="The teleoperated robot hand picks up a pill bottle"></video></div><figcaption>Pill bottle</figcaption></figure>
+        <figure class="slot clip" tabindex="0"><div class="slot-box"><video src="media/pick_pill_stand.mp4?v=852277e3" poster="media/pick_pill_stand.jpg?v=eeb455e9" muted loop playsinline preload="none" data-hover aria-label="The teleoperated robot hand picks up a pill bottle lying on its side and stands it upright"></video></div><figcaption>Pill bottle, stood up</figcaption></figure>
+        <figure class="slot clip" tabindex="0"><div class="slot-box"><video src="media/pick_jar.mp4?v=4a78e85e" poster="media/pick_jar.jpg?v=289500e0" muted loop playsinline preload="none" data-hover aria-label="The teleoperated robot hand picks up a wide jar from above"></video></div><figcaption>Jar</figcaption></figure>
+        <figure class="slot clip" tabindex="0"><div class="slot-box"><video src="media/pick_watering_can.mp4?v=e6d40539" poster="media/pick_watering_can.jpg?v=098198f3" muted loop playsinline preload="none" data-hover aria-label="The teleoperated robot hand picks up a watering can by its handle"></video></div><figcaption>Watering can</figcaption></figure>
+        <figure class="slot clip" tabindex="0"><div class="slot-box"><video src="media/pick_can_pinch.mp4?v=cfc6fd2f" poster="media/pick_can_pinch.jpg?v=645af83e" muted loop playsinline preload="none" data-hover aria-label="The teleoperated robot hand picks up a watering can between thumb and index"></video></div><figcaption>Watering can, thumb and index</figcaption></figure>
+      </div>
+      <p class="clips-note"><span class="modeline">Teleoperated &middot; real time &middot; 1&times;</span><br>The robot is teleoperated by a human operator throughout every clip. The arm is a UFACTORY xArm7.</p>
+    </div>
+
+    <div class="sub">
+      <h3>In simulation</h3>
+      <figure class="slot wide">
+        <div class="slot-box" style="aspect-ratio:16/9">
+          <video src="media/xarm_grasp.mp4?v=79f37b75" poster="media/xarm_grasp.jpg?v=3cf84883" muted loop playsinline controls preload="none" data-autoplay aria-label="Simulation: the ECHO hand's model on an xArm7 picks up a cup from a table and drops it into a bin; insets show the two wrist cameras' fisheye views"></video>
+        </div>
+        <figcaption>The hand's model on an xArm7 in MuJoCo, with contact physics; insets: the two wrist cameras through their calibrated fisheye lenses. One position actuator per joint, limited to the servos' torques. <a href="https://github.com/LucasLiuXinqi/ECHO-code/tree/main/hardware/urdf">Models in the repository.</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="sub">
+      <h3>Summary</h3>
+    <dl class="glance">
+      <div><dt>Hand</dt><dd>3 fingers, 5 servo-driven joints</dd></div>
+      <div><dt>Glove</dt><dd>The same 5 joints, sensed by magnetic encoders at 100&nbsp;Hz</dd></div>
+      <div><dt>Wrist tracking</dt><dd>Onboard stereo cameras and IMU on the glove; no external tracker</dd></div>
+      <div><dt>Wrist cameras</dt><dd>2 synchronised fisheye cameras per device, identical placement, 24&nbsp;fps</dd></div>
+      <div><dt>Robot arm</dt><dd>Any arm with a tool flange; demonstrated on a UFACTORY xArm7</dd></div>
+      <div><dt>Parts cost</dt><dd>Hand US$350; glove US$80, excluding the SLAM module</dd></div>
+      <div><dt>Mass</dt><dd>Hand 700&nbsp;g</dd></div>
+      <div><dt>Simulation</dt><dd>URDF and MuJoCo models of the hand, with actuators and the wrist cameras</dd></div>
+      <div><dt>Open source</dt><dd>CAD, a draft BOM, firmware and software <a href="https://github.com/LucasLiuXinqi/ECHO-code">on GitHub</a> (MIT, CERN-OHL-P v2)</dd></div>
+    </dl>
+    <p class="glance-more"><a class="btn ghost" href="specs.html">Full specifications</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="tracking">
+  <div class="wrap">
+    <h2>No external cameras. The <span class="kw-glove">glove</span> tracks itself.</h2>
+    <p class="line">A stereo pair and an IMU on the back of the glove track the wrist. To check it, we mounted the glove's tracking module on a robot arm and drove it along programmed paths.</p>
+    <p class="line stat">24 runs, each tracked in a single map. Median errors over all 24: orientation <b>0.32&deg;</b>, relative position over 1&nbsp;s <b>2.7&nbsp;mm</b>. Wrist path difference after aligning the two paths (position, rotation and scale) <b>1.3&nbsp;mm</b> median (3.1&nbsp;mm at the 95th percentile), over the 19 runs that move the module through space; the other five only rotate it in place, which leaves no path to compare. These numbers measure how well the two paths agree, not absolute accuracy.</p>
+    <figure class="slot wide">
+        <div class="slot-box" style="aspect-ratio:16/9">
+          <img src="media/tracking_vs_arm.jpg?v=0515e7cd" alt="The glove's tracked path drawn over the robot arm's own path for one programmed run, with the error over time" loading="lazy">
+        </div>
+        <figcaption>The run with the median error among the 19.</figcaption>
+      </figure>
+
+    <figure class="slot wide" style="margin-top:36px">
+        <div class="slot-box" style="aspect-ratio:16/9">
+          <video src="media/tracking_paths.mp4?v=99564a57" poster="media/tracking_paths.jpg?v=af2c3932" muted loop playsinline controls preload="none" data-autoplay aria-label="All 19 test paths in a grid, sorted by difference: for each, the robot arm's path and the glove's tracked path are drawn together and overlap; differences range from 0.7 to 3.1 mm, median 1.3 mm"></video>
+        </div>
+      </figure>
+
+    <ul class="tiles two">
+      <li class="tile">
+        <span class="v">1.3<small>mm</small></span>
+        <span class="k">Median wrist path difference</span>
+        <span class="how">Difference between the path tracked by the SLAM module and the robot arm's own path, after aligning the two in position, rotation and scale; median over 19 programmed runs (95th percentile 3.1&nbsp;mm).</span>
+      </li>
+      <li class="tile">
+        <span class="v">99.5&ndash;99.9<small>%</small></span>
+        <span class="k">Share of frames tracked</span>
+        <span class="how">Stereo frames with a valid wrist pose, within a single map and without reinitialisation, in two recorded sessions (13 and 3&nbsp;min). Live, across 43&nbsp;min of teleoperation in 31 sessions: 99.8&nbsp;%.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="build">
+  <div class="wrap">
+    <h2>Build your own pair.</h2>
+    <p class="line">The <a href="https://github.com/LucasLiuXinqi/ECHO-code">ECHO-code repository</a> has the files for both devices and the software that runs them.</p>
+    <ol class="steps">
+      <li><b>Print</b> Every printed part of the hand and the glove, as STEP and STL. <span class="where">hardware/cad</span></li>
+      <li><b>Order the parts</b> A bill of materials (BOM) for each device: servos, bearings, screws, encoders and cameras. It is a draft, not the final version: prices, suppliers and the hand's screws are still missing. <span class="where">hardware/bom</span></li>
+      <li><b>Assemble</b> <span>Step-by-step instructions: <a href="assembly.html">coming soon</a>.</span> <span class="where">hardware/assembly</span></li>
+      <li><b>Simulate</b> The hand as URDF and MuJoCo models, with an actuator on each joint and both wrist cameras. <span class="where">hardware/urdf</span></li>
+      <li><b>Flash and calibrate</b> Encoder and IMU firmware, servo configuration, joint ranges and camera calibration. <span class="where">firmware, calibration</span></li>
+      <li><b>Teleoperate</b> Control the hand from the glove, then the arm and the hand jointly. <span class="where">teleoperation</span></li>
+      <li><b>Record and replay</b> Record with the glove, track its wrist, build episodes and replay them on the robot. <span class="where">data_collection, slam, learning</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec alt" id="bibtex">
+  <div class="wrap">
+    <h2>BibTeX</h2>
+    <div class="bibbox">
+      <button class="copy" type="button" data-copy="#bib">Copy</button>
+<pre class="bib" id="bib">@misc{echo2026,
+  title  = {{ECHO}: Embodiment-Aligned Hardware for Accessible Dexterous Skill Acquisition},
+  author = {Liu, Xinqi and Wan, Shenji},
+  year   = {2026},
+  url    = {https://lucasliuxinqi.github.io/ECHO-website/}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ack">
+  <div class="wrap">
+    <h2>Acknowledgements</h2>
+    <p class="ack">We thank Professor Lerrel Pinto and the GRAIL lab at NYU for the use of their lab equipment.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Code under the MIT licence (the ORB-SLAM3 module under GPL-3.0); hardware under CERN-OHL-P v2.</p>
+    <p>The pipeline uses ORB-SLAM3 for wrist tracking.</p>
+    <p>Questions: see the contact details on <a href="https://lucasliuxinqi.github.io/">Xinqi (Lucas) Liu's page</a>.</p>
+  </div>
+</footer>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>

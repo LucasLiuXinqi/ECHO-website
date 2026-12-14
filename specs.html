@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ECHO Specifications</title>
+<meta name="description" content="ECHO is an open-source three-finger robot hand and a matching glove with the same joints and the same wrist cameras.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ECHO Specifications">
+<meta property="og:description" content="Wear its hand. Teach the robot. Open hardware, firmware and software for a robot hand and its matching glove.">
+<meta property="og:image" content="https://lucasliuxinqi.github.io/ECHO-website/media/og_card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A5FA8'/%3E%3Cg fill='%23fff' transform='translate(16 16) scale(0.92) translate(-12.6 -16.25)'%3E%3Crect x='9' y='5.5' width='8' height='13' rx='2.5'/%3E%3Crect x='18.5' y='7' width='5' height='11.5' rx='2.2'/%3E%3Crect x='9' y='16.5' width='14.5' height='10.5' rx='3'/%3E%3Crect x='3.6' y='14' width='5' height='11' rx='2.3' transform='rotate(-28 6.1 19.5)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="banner" aria-label="Top bar">
+  <div class="wrap">
+    <a class="brand" href="index.html">ECHO</a>
+    <nav aria-label="Sections"><a href="index.html">Back to the main page</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="sec" id="specs">
+  <div class="wrap">
+    <h2>ECHO specifications</h2>
+
+    <div class="spec-grid">
+      <div class="tablewrap">
+        <table>
+          <caption>Hand</caption>
+          <tbody>
+            <tr><th scope="row">Fingers</th><td>3: thumb, index, one wide finger</td></tr>
+            <tr><th scope="row">Driven joints</th><td>5: thumb 1, index 2, wide finger 2</td></tr>
+            <tr><th scope="row">Actuators</th><td>3&times; Feetech HLS3930M, 2&times; Feetech HLS3915M (the hand in the videos has a temporary stand-in servo in the thumb)</td></tr>
+            <tr><th scope="row">Joint travel</th><td>Thumb opposition 42&deg;, proximal joints 78&deg;, distal joints 105&deg; (15&deg; extension to 90&deg; flexion)</td></tr>
+            <tr><th scope="row">Supply</th><td>12&nbsp;V servo bus</td></tr>
+            <tr><th scope="row">Control</th><td>Position targets at 50&nbsp;Hz, current limit per joint</td></tr>
+            <tr><th scope="row">Wrist cameras</th><td>2 fisheyes, one above and one below the palm, 180&deg;, hardware-synchronised, 1280&times;800 each, 24&nbsp;fps</td></tr>
+            <tr><th scope="row">Fingertips</th><td>Printed PLA with a rubber layer</td></tr>
+            <tr><th scope="row">Mass</th><td>700&nbsp;g</td></tr>
+            <tr><th scope="row">Size</th><td>182 &times; 119 &times; 112&nbsp;mm, hand open</td></tr>
+            <tr><th scope="row">Transmission</th><td>Proximal joints: four-bar linkage from a servo in the palm. Distal joints: spur gears, 15 to 30 teeth (2:1)</td></tr>
+            <tr><th scope="row">Largest opening</th><td>Thumb to index 112&nbsp;mm, thumb to wide finger 116&nbsp;mm</td></tr>
+            <tr><th scope="row">Parallel grasp</th><td>Thumb to index up to 84&nbsp;mm, thumb to wide finger up to 83&nbsp;mm</td></tr>
+            <tr><th scope="row">Smallest pinch</th><td>0&nbsp;mm: thumb and index tips meet</td></tr>
+            <tr><th scope="row">Mounting</th><td>Adapter plate for the xArm7 tool flange</td></tr>
+            <tr><th scope="row">Simulation</th><td>URDF and MuJoCo models from the CAD: 5 joints, 700&nbsp;g, collision on the fingertip and finger pads, both wrist cameras (120&deg; pinhole cameras in MuJoCo). In MuJoCo, a position actuator per joint with the servos' stall torques as limits (3.43&nbsp;N&middot;m; distal joints 2.78&nbsp;N&middot;m) and nominal gains. Linkages and gears are not modelled</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tablewrap">
+        <table>
+          <caption class="glove">Glove</caption>
+          <tbody>
+            <tr><th scope="row">Fingers</th><td>3, matching the hand</td></tr>
+            <tr><th scope="row">Sensed joints</th><td>5, matching the hand</td></tr>
+            <tr><th scope="row">Joint sensors</th><td>5&times; AS5600 magnetic encoder, 12&nbsp;bit (0.088&deg; per count)</td></tr>
+            <tr><th scope="row">Joint sample rate</th><td>100&nbsp;Hz</td></tr>
+            <tr><th scope="row">Wrist cameras</th><td>2 fisheyes, same model and placement as the hand</td></tr>
+            <tr><th scope="row">Wrist tracking</th><td>Stereo pair (59.8&nbsp;mm baseline) and IMU (235&nbsp;Hz) on the back of the glove, stereo-inertial SLAM</td></tr>
+            <tr><th scope="row">External tracking</th><td>None</td></tr>
+            <tr><th scope="row">Connection</th><td>USB to a host PC</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Whole system</caption>
+        <tbody>
+          <tr><th scope="row">Parts cost</th><td>Hand US$350; glove US$80 with both fisheye cameras, excluding the SLAM module. Without the robot arm, tools and assembly</td></tr>
+          <tr><th scope="row">Arm used here</th><td>UFACTORY xArm7 (the hand needs only a flange adapter)</td></tr>
+          <tr><th scope="row">Software</th><td>Python; recorder, SLAM pipeline, episode builder, teleop and replay runners</td></tr>
+          <tr><th scope="row">Licence</th><td>Code MIT (the ORB-SLAM3 module GPL-3.0); hardware CERN-OHL-P v2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Code under the MIT licence (the ORB-SLAM3 module under GPL-3.0); hardware under CERN-OHL-P v2.</p>
+    <p>The pipeline uses ORB-SLAM3 for wrist tracking.</p>
+    <p>Questions: see the contact details on <a href="https://lucasliuxinqi.github.io/">Xinqi (Lucas) Liu's page</a>.</p>
+  </div>
+</footer>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>
